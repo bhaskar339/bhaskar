@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title></title>
+  <style>
+    .bfg {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    h1, h2 {
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+    }
+
+    .slot-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .slot {
+      width: 250px;
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(212, 237, 218, 0.9);
+      border: 2px solid #155724;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      cursor: pointer;
+      transition: 0.3s;
+      color: #155724;
+    }
+
+    .slot.booked {
+      background: rgba(248, 215, 218, 0.9);
+      border-color: #721c24;
+      color: #721c24;
+      pointer-events: none;
+    }
+
+    .slot:hover {
+      transform: scale(1.02);
+    }
+
+    .seats-panel {
+      display: none;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      margin: 0 auto 30px;
+      border-radius: 10px;
+      max-width: 700px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      color: #222;
+    }
+
+    .seats-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 40px);
+      gap: 10px;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    .seat {
+      width: 40px;
+      height: 40px;
+      background: #e0e0e0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .seat.selected {
+      background: #007bff;
+      border-color: #0056b3;
+      color: white;
+    }
+
+    .seat.booked {
+      background: #ff4d4d;
+      cursor: not-allowed;
+      color: white;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition:background 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .form-container {
+      display: none;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      margin: 0 auto 30px;
+      max-width: 500px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      color: #222;
+    }
+
+    .form-container input,
+    .form-container select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #boardingPassContainer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .boarding-pass {
+      width: 550px;
+      
+      background: linear-gradient(135deg, #ffffff, #e6f7ff);
+      color: #222;
+      border-radius: 23px;
+      border: 2px solid black;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+      padding: 20px;
+      position: relative;
+      font-family: 'Courier New', monospace;
+    }
+
+    .boarding-pass .logo {
+      width: 50px;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .boarding-pass h2 {
+      text-align: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .bp-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .bp-label {
+      font-weight: bold;
+      color: #555;
+    }
+
+    .bp-value {
+      font-weight: bold;
+      color: #222;
+    }
+
+    .barcode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 30px;
+      width: 100%;
+    }
+
+    .barcode img {
+      max-width: 300px;
+    }
+
+    #printBtn {
+      display: none;
+      margin: 20px auto;
+      background: #28a745;
+      padding: 12px 24px;
+      font-size: 18px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #printBtn:hover {
+      background: #1e7e34;
+    }
+
+    @media print {
+      .slot-container, .form-container, .seats-panel, #printBtn {
+        display: none;
+      }
+
+      .boarding-pass {
+        display: block !important;
+        box-shadow: none !important;
+      }
+
+      body {
+        background: white !important;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+<body class="bfg">
+  <h1 class="abc">✈️Flight Slot & Seat Booking</h1>
+
+  <div class="slot-container" id="slotContainer"></div>
+
+  <div class="seats-panel" id="seatsPanel">
+    <h2 class="defa" id="selectedSlotTitle">Selected Slot</h2>
+    <div class="seats-grid" id="seatsGrid"></div>
+    <button id="bookSeatsBtn">Book Selected Seats</button>
+  </div>
+
+  <div class="form-container" id="formSection">
+    <h2 class="defa">Passenger Details</h2>
+    <input id="passengerName" type="text" placeholder="Passenger Name" />
+
+    <select id="sourceSelect">
+      <option value="" disabled selected>From (Country)</option>
+    </select>
+
+    <select id="destinationSelect">
+      <option value="" disabled selected>To (Country)</option>
+    </select>
+
+    <select id="flightNumberSelect">
+      <option value="" disabled selected>Flight Number</option>
+    </select>
+
+    <button onclick="generateBoardingPass()">Generate Boarding Pass</button>
+  </div>
+   
+  <div id="boardingPassContainer"></div>
+  <button id="printBtn" onclick="window.print()">🖨️ Print Boarding Pass</button>
+
+  <script>
+    const slots = [
+      { id: 1, time: "08:00–09:00", seats: Array(200).fill(false) },
+      { id: 2, time: "09:00–10:00", seats: Array(200).fill(false) },
+      { id: 3, time: "10:00–11:00", seats: Array(200).fill(false) },
+      { id: 4, time: "11:00–12:00", seats: Array(200).fill(false) },
+      { id: 5, time: "12:00–13:00", seats: Array(200).fill(false) },
+      { id: 6, time: "13:00–14:00", seats: Array(200).fill(false) }
+    ]; 
+
+    const countries = ["India", "USA", "France", "Japan", "Brazil", "Australia", "Germany", "Canada", "UAE", "South Africa"];
+    const flights = ["AI101", "BA202", "UA303", "QF404", "AF505", "LH606", "EK707", "SQ808"];
+
+    let selectedSlotId = null, selectedSeats = new Set();
+
+    const slotContainer = document.getElementById("slotContainer"),
+      seatsPanel = document.getElementById("seatsPanel"),
+      seatsGrid = document.getElementById("seatsGrid"),
+      bookBtn = document.getElementById("bookSeatsBtn"),
+      formSection = document.getElementById("formSection"),
+      srcSel = document.getElementById("sourceSelect"),
+      dstSel = document.getElementById("destinationSelect"),
+      flSel = document.getElementById("flightNumberSelect");
+
+    countries.forEach(c => {
+      srcSel.add(new Option(c, c));
+      dstSel.add(new Option(c, c));
+    });
+    flights.forEach(f => flSel.add(new Option(f, f)));
+
+    slots.forEach(slot => {
+      const d = document.createElement("div");
+      d.className = "slot";
+      d.innerHTML = `<h3>Slot #${slot.id}</h3><p>${slot.time}</p><p class="status">Click to View Seats</p>`;
+      d.onclick = () => showSeats(slot.id);
+      slotContainer.append(d);
+    });
+
+    function showSeats(id) {
+      selectedSlotId = id;
+      selectedSeats.clear();
+      seatsGrid.innerHTML = "";
+      slots[id - 1].seats.forEach((b, i) => {
+        const s = document.createElement("div");
+        s.className = "seat";
+        s.textContent = i + 1;
+        if (b) s.classList.add("booked");
+        else s.onclick = () => {
+          if (s.classList.toggle("selected")) selectedSeats.add(i);
+          else selectedSeats.delete(i);
+        };
+        seatsGrid.append(s);
+      });
+      seatsPanel.style.display = "block";
+      formSection.style.display = "none";
+      document.getElementById("boardingPassContainer").innerHTML = "";
+      document.getElementById("printBtn").style.display = "none";
+      document.getElementById("selectedSlotTitle").textContent = `Selected Slot: ${slots[id - 1].time}`;
+    }
+
+    bookBtn.onclick = () => {
+      if (!selectedSlotId || selectedSeats.size === 0) return alert("Select seats first.");
+      selectedSeats.forEach(i => slots[selectedSlotId - 1].seats[i] = true);
+      if (slots[selectedSlotId - 1].seats.every(x => x)) {
+        document.querySelectorAll(".slot")[selectedSlotId - 1].classList.add("booked");
+      }
+      alert(`Booked ${selectedSeats.size} seats`);
+      seatsPanel.style.display = "none";
+      formSection.style.display = "block";
+    };
+
+    function generateBoardingPass() {
+      const name = document.getElementById("passengerName").value.trim();
+      const srcVal = srcSel.value, dstVal = dstSel.value, flVal = flSel.value;
+      if (!name || !srcVal || !dstVal || !flVal) return alert("Fill all fields.");
+      if (srcVal === dstVal) return alert("Source and Destination can’t match.");
+
+      const slotTime = slots[selectedSlotId - 1].time;
+      const container = document.getElementById("boardingPassContainer");
+      container.innerHTML = "";
+
+      selectedSeats.forEach(seatIndex => {
+        const pass = document.createElement("div");
+        pass.className = "boarding-pass";
+        pass.style.background = "linear-gradient(to left, yellow, skyblue, white)";
+        pass.innerHTML = `
+          <img src="https://res.cloudinary.com/dqp2fhyp4/image/upload/v1751997297/svr_cufezs.png" class="logo" alt="Logo"/>
+          <h2 class="defa">BOARDING PASS</h2>
+          <div class="bp-row"><span class="bp-label">Passenger:</span><span>${name}</span></div>
+          <div class="bp-row"><span class="bp-label">From:</span><span>${srcVal}</span></div>
+          <div class="bp-row"><span class="bp-label">To:</span><span>${dstVal}</span></div>
+          <div class="bp-row"><span class="bp-label">Flight No:</span><span>${flVal}</span></div>
+          <div class="bp-row"><span class="bp-label">Boarding Time:</span><span>${slotTime}</span></div>
+          <div class="bp-row"><span class="bp-label">Seat:</span><span>${seatIndex + 1}</span></div>
+          <div class="bp-row"><span class="bp-label">Amount:</span><span class="bp-value">₹5000</span></div>
+          <div class="barcode"><img src="https://barcode.tec-it.com/barcode.ashx?data=${encodeURIComponent(flVal + '-Seat' + (seatIndex + 1))}&code=Code128&dpi=96" alt="Barcode"/></div>
+         `;
+        container.appendChild(pass);
+      });
+
+      document.getElementById("printBtn").style.display = "block";
+    }
+  </script>
+</body>
+</html>

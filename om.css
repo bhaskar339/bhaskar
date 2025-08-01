@@ -1,0 +1,66 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0px;
+}
+
+
+.bgt{
+        
+    background-image:url("https://res.cloudinary.com/dqp2fhyp4/image/upload/v1752053869/tree_g7vdkh.jpg");
+    background-size:cover;
+    padding-top:50px;
+    height:100vh;
+    width:100vw;
+}
+.inv{
+    height:500px;
+    width:400px;
+    margin:auto;
+    background-color:whitesmoke;
+    border-radius:18px;
+    overflow-y:scroll;
+
+}
+.he{
+    text-align:center;
+    padding-top:30px;
+}
+.te{
+    padding-left:35px;
+    font-size:19px;
+    padding-top:15px;
+    
+}
+.inp{
+    padding-right:50px;
+    padding-bottom:5px;
+}
+.rd{
+    padding-top:30px;
+    
+    padding-bottom:30px;
+}
+.sbrs{
+    background:linear-gradient(to bottom left,yellow ,skyblue,pink);
+    height:700px;
+    width:1300px;
+     
+}
+.bhasa{
+    height:500px;
+    width:1000px;
+
+}
+.im{
+    height:90%;
+    width:100%;
+    margin:40px;
+    margin-left:150px;
+    
+}
+
+    

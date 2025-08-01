@@ -1,0 +1,265 @@
+
+
+.img {
+    height: 50px;
+    width: 50px;
+    margin: 0px;
+}
+
+.nm {
+    margin-bottom: 0px;
+}
+
+@media (max-width:576px),(min-width:576px) {
+    .bg {
+        background-image: url("https://res.cloudinary.com/dqp2fhyp4/image/upload/v1751994119/freepik__the-style-is-candid-image-photography-with-natural__36256_mciwgs.jpg");
+        height: 2700px;
+        width: 100vw;
+
+    }
+    .hea{
+    font-family:"Roboto";
+    font-size:50px;
+    text-align:center;
+    color:black;
+    font-weight:bold;
+        
+    }
+    
+      .klm {
+        padding: 20px;
+        display:flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items:center;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    .bm {
+        font-size: 40px;
+        color: black;
+        text-align: center;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .mkt {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    .jk {
+    height: 350px;
+    width: 250px;
+    background-color: white;
+    border-radius: 12px;
+    margin:30px;
+    padding-top: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.jk:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+
+}
+
+
+@media (min-width:768px){
+       .bg {
+        background-image: url("https://res.cloudinary.com/dqp2fhyp4/image/upload/v1751992644/freepik__the-style-is-candid-image-photography-with-natural__36254_m54n4m.jpg");
+        height: 2500px;
+        width: 100vw;
+        background-size: cover;
+        margin: 0px;
+
+    }
+    .hea{
+    font-family:"Roboto";
+    font-size:70px;
+    text-align:center;
+    color:black;
+    font-weight:bold;
+        
+    }
+
+    .mkt {
+        padding: 20px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        margin: auto;
+    }
+
+    .klm {
+        padding: 20px;
+        display:flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items:center;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+}
+    
+
+
+@media (min-width:992px),(min-width:1200px){
+    .bg {
+        background-image: url("https://res.cloudinary.com/dqp2fhyp4/image/upload/v1751992644/freepik__the-style-is-candid-image-photography-with-natural__36254_m54n4m.jpg");
+        height: 1700px;
+        width: 100vw;
+        background-size: cover;
+        margin: 0px;
+
+    }
+    .hea{
+    font-family:"Roboto";
+    font-size:70px;
+    text-align:center;
+    color:white;
+    font-weight:bold;
+        
+    }
+
+    .mkt {
+        padding: 20px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        margin: auto;
+    }
+
+    .klm {
+        padding: 20px;
+        display:flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items:center;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .jk {
+    height: 350px;
+    width: 250px;
+    border-radius: 12px;
+    padding-top: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.jk:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+}
+
+.sdb {
+    margin-left: auto;
+    text-align: left;
+}
+
+.bm {
+    font: size 40px;
+    color: black;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.jk {
+    height: 350px;
+    width: 250px;
+    background-color:white;
+    border-radius: 12px;
+    padding-top: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.jk:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+.he {
+    font-family: "Roboto";
+    font-size: 20px;
+    color: black;
+    text-align: center;
+}
+
+.b {
+    margin-left: 70px;
+}
+
+.c{
+    margin-left: 75px;
+    margin-bottom: 5px;
+}
+
+.im2 { 
+    display:flex;
+    border-radius:8px;
+    height:220px;
+    width:220px;
+    
+    margin:auto;
+    margin:10px;
+    margin-left:15px;
+    
+    align-self: center;
+}
+
+.im3 {
+    height: 245px;
+    width: 250px;
+    border-radius: 16px;
+    padding: 10px;
+}
+
+.im4 {
+    height: 245px;
+    width: 250px;
+    border-radius: 16px;
+    padding: 10px;
+}
+
+
+
+.bbb{
+    height:1000px;
+   width:1000px;
+   display:flex;
+   flex-direction:column;
+   justify-content:center;
+   align-items:flex-start;
+}
+
+
